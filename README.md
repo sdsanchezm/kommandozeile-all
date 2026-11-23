@@ -875,6 +875,33 @@ Host github-custom
 - `known_hosts` files can be deleted and then all ssh persmisions will be removed
 
 
+# ssh key for gitops on bitbucket
+
+In a terminal (or **Git Bash** on Windows), create an Ed25519 key:
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+Press **Enter** to save it at the suggested location, then enter a passphrase if you want one. This creates a private key and a `.pub` public key—**never share the private key**.
+
+Copy the public key:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Copy the entire output, then in Bitbucket go to **Personal settings → SSH keys → Add key**. Give it a label, paste the key, and save. 
+
+Test the connection:
+
+```bash
+ssh -T git@ssh.bitbucket.org
+```
+
+A successful test says you authenticated via SSH key.
+
+
 # hexdump
 
 - get the first hex digits of a file
