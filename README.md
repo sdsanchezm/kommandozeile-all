@@ -57,6 +57,7 @@ _Description:_ Summary of command Line and helpful tools to improve efficiency a
   - [SSH Management](#ssh-management)
     - [scp using specific port and local private key (copy files):](#scp-using-specific-port-and-local-private-key-copy-files)
     - [SSH config file](#ssh-config-file)
+- [ssh key for gitops on bitbucket](#ssh-key-for-gitops-on-bitbucket)
 - [hexdump](#hexdump)
 - [hexedit](#hexedit)
 - [chntpw](#chntpw)
