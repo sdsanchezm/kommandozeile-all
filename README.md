@@ -446,56 +446,58 @@ $ wget pagina.com/file.pdf // guarda el file pdf en tu laptop
 ### 2. Setup a ssh key: [https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent]
 
 #### Linux key generation
-        - `$ ssh-keygen -t ed25519 -C "useremail@example.com"`
-        - `$ eval "$(ssh-agent -s)"`
-        - `$ ssh-add ~/.ssh/id_ed25519`
 
-        - Note:
-            - `.pub` to github; the private key to: `~/.ssh`
-        - Test:
-            - `ssh -T git@github.com`
-            - `sudo ssh -vT git@github.com` => (in case error)
-        - clone the repo like this with th eglobal key:
-            - `git clone git@github.com:jamechoelperro/rust-repo.git`
-        - or clone the repo like this (need to create the ~/.ssh/config file first):
-            - `git clone git@github-custom:jamecho/<repo>.git` << NOTE `github-custom`
-                - config file example:
-                ```
-                Host github-custom
-                    Hostname github.com
-                    User jamechoelperruncho
-                    IdentityFile /home/jamecho/.ssh/id_ed25519_priv_key
-                    IdentitiesOnly yes
-                ```
-        - to restrict access to the private key: (otherwise will get the error Permissions 0664 for '~.ssh/gh_sdsm_key' are too open)
-            - `chmod 600 ~/ssh/key-file.priv` -- this is validated ok
-        - also is *REQUIRED* to set-url git remote parameter to be able to push, using ssh:
-            - `git config --global user.email "jamecho@example.com"`
-            - `git config --global user.name "jamecho"`
-            - `git remote set-url origin git@github.com:jamecho/<repoName>.git`
-                OR
-                - `git remote set-url origin git@github-custom:jamecho/<repoName>.git` (CRUCIAL STEP)
+- `$ ssh-keygen -t ed25519 -C "useremail@example.com"`
+- `$ eval "$(ssh-agent -s)"`
+- `$ ssh-add ~/.ssh/id_ed25519`
 
-        - in case required, clear cache in local git
-            - `git credential-cache exit`
+- Note:
+    - `.pub` to github; the private key to: `~/.ssh`
+- Test:
+    - `ssh -T git@github.com`
+    - `sudo ssh -vT git@github.com` => (in case error)
+- clone the repo like this with th eglobal key:
+    - `git clone git@github.com:jamechoelperro/rust-repo.git`
+- or clone the repo like this (need to create the ~/.ssh/config file first):
+    - `git clone git@github-custom:jamecho/<repo>.git` << NOTE `github-custom`
+        - config file example:
+        ```
+        Host github-custom
+            Hostname github.com
+            User jamechoelperruncho
+            IdentityFile /home/jamecho/.ssh/id_ed25519_priv_key
+            IdentitiesOnly yes
+        ```
+- to restrict access to the private key: (otherwise will get the error Permissions 0664 for '~.ssh/gh_sdsm_key' are too open)
+    - `chmod 600 ~/ssh/key-file.priv` -- this is validated ok
+- also is *REQUIRED* to set-url git remote parameter to be able to push, using ssh:
+    - `git config --global user.email "jamecho@example.com"`
+    - `git config --global user.name "jamecho"`
+    - `git remote set-url origin git@github.com:jamecho/<repoName>.git`
+        OR
+        - `git remote set-url origin git@github-custom:jamecho/<repoName>.git` (CRUCIAL STEP)
+
+- in case required, clear cache in local git
+    - `git credential-cache exit`
 
 #### Windows key generation
-        - in windows (normally under `C:\Users\<ryzUser>\.ssh>`) (git bash can also be used here)
-        - Generate the key
-            - `ssh-keygen -t ed25519 -C "your_email@example.com"`
-        - Make sure the service is up and set to manual
-            - `Get-Service -Name ssh-agent | Set-Service -StartupType Manual`
-            - `Start-Service ssh-agent`
-            - other useful posh service commands
-                - `Get-Service ssh-agent`
-                - `Get-Service ssh-agent | select StartType`
-                - `Get-Service -Name ssh-agent | Set-Service -StartupType Manual`
-                - `Set-Service ssh-agent -StartupType Manual`
-        - Add the generated key
-            - `ssh-add c:\Users\<USER>\.ssh\YourKeyFile`
-        - Test (same as Linux)
-        - Same Note:
-            - `.pub` to github; the private key to: `~/.ssh`
+
+- in windows (normally under `C:\Users\<ryzUser>\.ssh>`) (git bash can also be used here)
+- Generate the key
+    - `ssh-keygen -t ed25519 -C "your_email@example.com"`
+- Make sure the service is up and set to manual
+    - `Get-Service -Name ssh-agent | Set-Service -StartupType Manual`
+    - `Start-Service ssh-agent`
+    - other useful posh service commands
+        - `Get-Service ssh-agent`
+        - `Get-Service ssh-agent | select StartType`
+        - `Get-Service -Name ssh-agent | Set-Service -StartupType Manual`
+        - `Set-Service ssh-agent -StartupType Manual`
+- Add the generated key
+    - `ssh-add c:\Users\<USER>\.ssh\YourKeyFile`
+- Test (same as Linux)
+- Same Note:
+    - `.pub` to github; the private key to: `~/.ssh`
 
 ### 3. Git stop asking for credentials:
     - `git remote set-url origin git@github.com:username/repo.git`
