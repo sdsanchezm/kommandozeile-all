@@ -468,14 +468,17 @@ $ wget pagina.com/file.pdf // guarda el file pdf en tu laptop
             IdentityFile /home/jamecho/.ssh/id_ed25519_priv_key
             IdentitiesOnly yes
         ```
-- to restrict access to the private key: (otherwise will get the error Permissions 0664 for '~.ssh/gh_sdsm_key' are too open)
-    - `chmod 600 ~/ssh/key-file.priv` -- this is validated ok
+
+- Restrict access to the private key (permission is validated ok): 
+    - `chmod 600 ~/ssh/key-file.priv` 
+    - (**otherwise will get the error Permissions 0664 for '~/.ssh/gh_key' are too open**)
+
 - also is *REQUIRED* to set-url git remote parameter to be able to push, using ssh:
     - `git config --global user.email "jamecho@example.com"`
     - `git config --global user.name "jamecho"`
     - `git remote set-url origin git@github.com:jamecho/<repoName>.git`
         OR
-        - `git remote set-url origin git@github-custom:jamecho/<repoName>.git` (CRUCIAL STEP)
+        - `git remote set-url origin git@github-custom:jamecho/<repoName>.git` (<< CRUCIAL STEP)
 
 - in case required, clear cache in local git
     - `git credential-cache exit`
